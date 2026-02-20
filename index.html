@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio - Payment Prompt</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.6);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #00c853;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #009624;
+        }
+
+        .amount {
+            font-size: 22px;
+            margin-top: 15px;
+            color: #ffeb3b;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>My Portfolio</h1>
+    <p>Welcome! After purchasing an item, enter your phone number below to receive payment instructions.</p>
+
+    <div class="amount">
+        Amount to Pay: Ksh 1000
+    </div>
+
+    <input type="text" id="phone" placeholder="Enter your phone number e.g 07XXXXXXXX">
+
+    <button onclick="sendPaymentPrompt()">Proceed to Payment</button>
+</div>
+
+<footer>
+    © 2026 My Portfolio | Secure Payment Prompt System
+</footer>
+
+<script>
+function sendPaymentPrompt() {
+    var phone = document.getElementById("phone").value;
+    var amount = 1000;
+
+    if(phone === "") {
+        alert("Please enter your phone number.");
+        return;
+    }
+
+    var message = "Hello, please pay Ksh " + amount + " for your purchased item. Thank you.";
+
+    // Opens SMS app with pre-filled message
+    window.location.href = "sms:" + phone + "?body=" + encodeURIComponent(message);
+}
+</script>
+
+</body>
+</html>
